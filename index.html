@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PRO-WEAR | Business & Professional Edition</title>
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Montserrat Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS CDN (must load before tailwind.config) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Montserrat', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#0F172A', // Slate 900
+                        accent: '#2563EB',  // Cobalt Blue
+                        neutral: '#F1F5F9', // Slate 100
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- External Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="font-sans text-primary bg-white">
+
+    <!-- Sticky Header -->
+    <header class="sticky top-0 w-full z-50 sticky-header py-4">
+        <div class="max-w-7xl mx-auto px-4 md:px-8 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold tracking-tight text-primary">PRO-WEAR</a>
+            
+            <nav class="hidden md:flex space-x-8 items-center">
+                <a href="#home" class="text-sm font-medium hover:text-accent transition-colors">Home</a>
+                <div class="relative group">
+                    <button type="button" class="text-sm font-medium hover:text-accent transition-colors flex items-center">
+                        Shop <i class="fas fa-chevron-down ml-1 text-[10px]"></i>
+                    </button>
+                    <!-- Dropdown -->
+                    <div class="absolute top-full left-0 w-48 bg-white shadow-xl py-2 mt-2 border border-gray-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all">
+                        <a href="#" class="block px-4 py-2 text-sm hover:bg-neutral">Men's Office</a>
+                        <a href="#" class="block px-4 py-2 text-sm hover:bg-neutral">Women's Corporate</a>
+                        <a href="#" class="block px-4 py-2 text-sm hover:bg-neutral">Business Casual</a>
+                        <a href="#" class="block px-4 py-2 text-sm hover:bg-neutral">Accessories</a>
+                    </div>
+                </div>
+                <a href="#about" class="text-sm font-medium hover:text-accent transition-colors">About Us</a>
+                <a href="#faq" class="text-sm font-medium hover:text-accent transition-colors">FAQ</a>
+                <a href="#contact" class="text-sm font-medium hover:text-accent transition-colors">Contact</a>
+            </nav>
+
+            <div class="flex items-center space-x-6">
+                <button type="button" class="text-primary hover:text-accent"><i class="fas fa-search"></i></button>
+                <button type="button" class="text-primary hover:text-accent relative">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="absolute -top-2 -right-2 bg-accent text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center">0</span>
+                </button>
+                <button type="button" id="hamburgerBtn" onclick="toggleMobileMenu()" class="md:hidden text-primary"><i id="hamburgerIcon" class="fas fa-bars"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden md:hidden fixed top-[72px] left-0 w-full bg-white shadow-xl z-40 py-6 px-8 space-y-4 border-t border-gray-100">
+        <a href="#home" onclick="toggleMobileMenu()" class="block text-base font-medium py-2 border-b border-gray-100 hover:text-accent">Home</a>
+        <a href="#shop" onclick="toggleMobileMenu()" class="block text-base font-medium py-2 border-b border-gray-100 hover:text-accent">Shop</a>
+        <a href="#about" onclick="toggleMobileMenu()" class="block text-base font-medium py-2 border-b border-gray-100 hover:text-accent">About Us</a>
+        <a href="#faq" onclick="toggleMobileMenu()" class="block text-base font-medium py-2 border-b border-gray-100 hover:text-accent">FAQ</a>
+        <a href="#contact" onclick="toggleMobileMenu()" class="block text-base font-medium py-2 hover:text-accent">Contact</a>
+    </div>
+
+    <!-- Quick View Modal -->
+    <div id="qvModal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
+        <div class="bg-white max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+            <div id="qvContent"></div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative h-[80vh] flex items-center overflow-hidden bg-gradient-soft">
+        <div class="max-w-7xl mx-auto px-4 md:px-8 w-full grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+            <div class="reveal">
+                <h1 class="text-5xl md:text-7xl font-bold leading-tight mb-6">Elevate Your <br><span class="text-accent">Professional</span> Look</h1>
+                <p class="text-lg text-gray-600 mb-8 max-w-md">Premium corporate attire designed for the modern professional. Clean, sharp, and undeniably trustworthy.</p>
+                <div class="flex space-x-4">
+                    <a href="#shop" class="bg-primary text-white px-8 py-4 font-semibold hover:bg-accent transition-all rounded-sm">Shop Now</a>
+                    <a href="#about" class="border-2 border-primary text-primary px-8 py-4 font-semibold hover:bg-primary hover:text-white transition-all rounded-sm">Learn More</a>
+                </div>
+            </div>
+            <div class="relative hidden md:block reveal">
+                <img src="assets/hero.png" alt="Hero Image" class="rounded-lg shadow-2xl relative z-10">
+                <div class="absolute -bottom-8 -left-8 w-64 h-64 bg-accent/10 rounded-full -z-0"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- "As Seen In" Logo Ribbon -->
+    <section class="py-12 border-y border-gray-100 bg-white">
+        <div class="max-w-7xl mx-auto px-4 md:px-8">
+            <p class="text-center text-xs font-bold tracking-[0.2em] text-gray-400 mb-8 uppercase">Trusted By Industry Leaders</p>
+            <div class="flex flex-wrap justify-center items-center gap-12 md:gap-20 grayscale opacity-40">
+                <span class="text-2xl font-bold">FORBES</span>
+                <span class="text-2xl font-bold">VOGUE</span>
+                <span class="text-2xl font-bold">GQ</span>
+                <span class="text-2xl font-bold">BUSINESS INSIDER</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Product Grid -->
+    <section id="shop" class="py-24 px-4 md:px-8 max-w-7xl mx-auto bg-gradient-subtle">
+        <div class="flex justify-between items-end mb-12 reveal">
+            <div>
+                <h2 class="text-3xl font-bold mb-2 text-primary">Featured Collection</h2>
+                <div class="w-16 h-1 bg-accent"></div>
+            </div>
+            <a href="#" class="text-accent font-bold text-sm tracking-wider hover:underline">VIEW ALL COLLECTION</a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            <!-- Product 1 -->
+            <div class="product-card group reveal bg-white p-2">
+                <div class="relative aspect-[3/4] bg-neutral overflow-hidden mb-4 rounded-sm">
+                    <img src="assets/product1.png" alt="Executive Navy Suit" loading="lazy" class="w-full h-full object-cover">
+                    <div class="quick-view-overlay absolute inset-0 bg-black/40 flex items-center justify-center p-6 sm:opacity-0 group-hover:opacity-100 transition-opacity">
+                        <button type="button" onclick="openQuickView('Executive Navy Suit','Men\'s Formal','₹41,500','S,M,L,XL,XXL','Navy,Charcoal','assets/product1.png','A premium navy suit crafted from super 120s wool with a modern slim fit.')" class="w-full bg-white text-primary py-3 font-bold text-sm hover:bg-accent hover:text-white transition-colors">QUICK VIEW</button>
+                    </div>
+                </div>
+                <div class="flex justify-between items-start px-2 pb-2">
+                    <div>
+                        <h3 class="font-semibold text-lg">Executive Navy Suit</h3>
+                        <p class="text-gray-500 text-sm">Men's Formal</p>
+                    </div>
+                    <span class="font-bold text-accent">₹41,500</span>
+                </div>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="product-card group reveal bg-white p-2" style="transition-delay: 0.1s">
+                <div class="relative aspect-[3/4] bg-neutral overflow-hidden mb-4 rounded-sm">
+                    <img src="assets/product2.png" alt="Silk Corporate Blouse" loading="lazy" class="w-full h-full object-cover">
+                    <div class="quick-view-overlay absolute inset-0 bg-black/40 flex items-center justify-center p-6">
+                        <button type="button" onclick="openQuickView('Silk Corporate Blouse','Women\'s Office','₹10,800','XS,S,M,L','White,Ivory,Blue','assets/product2.png','Luxurious silk blouse with a relaxed collar, perfect for corporate settings.')" class="w-full bg-white text-primary py-3 font-bold text-sm hover:bg-accent hover:text-white transition-colors">QUICK VIEW</button>
+                    </div>
+                </div>
+                <div class="flex justify-between items-start px-2 pb-2">
+                    <div>
+                        <h3 class="font-semibold text-lg">Silk Corporate Blouse</h3>
+                        <p class="text-gray-500 text-sm">Women's Office</p>
+                    </div>
+                    <span class="font-bold text-accent">₹10,800</span>
+                </div>
+            </div>
+
+            <!-- Product 3 -->
+            <div class="product-card group reveal bg-white p-2" style="transition-delay: 0.2s">
+                <div class="relative aspect-[3/4] bg-neutral overflow-hidden mb-4 rounded-sm">
+                    <img src="assets/product3.png" alt="Slate Grey Briefcase" loading="lazy" class="w-full h-full object-cover">
+                    <div class="quick-view-overlay absolute inset-0 bg-black/40 flex items-center justify-center p-6">
+                        <button type="button" onclick="openQuickView('Slate Grey Briefcase','Accessories','₹20,800','One Size','Grey,Black,Brown','assets/product3.png','Full-grain leather briefcase with laptop compartment and brass hardware.')" class="w-full bg-white text-primary py-3 font-bold text-sm hover:bg-accent hover:text-white transition-colors">QUICK VIEW</button>
+                    </div>
+                </div>
+                <div class="flex justify-between items-start px-2 pb-2">
+                    <div>
+                        <h3 class="font-semibold text-lg">Slate Grey Briefcase</h3>
+                        <p class="text-gray-500 text-sm">Accessories</p>
+                    </div>
+                    <span class="font-bold text-accent">₹20,800</span>
+                </div>
+            </div>
+
+            <!-- Product 4 -->
+            <div class="product-card group reveal bg-white p-2" style="transition-delay: 0.3s">
+                <div class="relative aspect-[3/4] bg-neutral overflow-hidden mb-4 rounded-sm">
+                    <img src="assets/product4.png" alt="Slate Modern Blazer" loading="lazy" class="w-full h-full object-cover">
+                    <div class="quick-view-overlay absolute inset-0 bg-black/40 flex items-center justify-center p-6">
+                        <button type="button" onclick="openQuickView('Slate Modern Blazer','Corporate Casual','₹24,900','S,M,L,XL','Slate,Navy,Black','assets/product4.png','Single-button blazer in premium wool blend with a clean contemporary silhouette.')" class="w-full bg-white text-primary py-3 font-bold text-sm hover:bg-accent hover:text-white transition-colors">QUICK VIEW</button>
+                    </div>
+                </div>
+                <div class="flex justify-between items-start px-2 pb-2">
+                    <div>
+                        <h3 class="font-semibold text-lg">Slate Modern Blazer</h3>
+                        <p class="text-gray-500 text-sm">Corporate Casual</p>
+                    </div>
+                    <span class="font-bold text-accent">₹24,900</span>
+                </div>
+            </div>
+
+            <!-- Product 5 -->
+            <div class="product-card group reveal bg-white p-2">
+                <div class="relative aspect-[3/4] bg-neutral overflow-hidden mb-4 rounded-sm">
+                    <img src="assets/product5.png" alt="Executive Timepiece" loading="lazy" class="w-full h-full object-cover">
+                    <div class="quick-view-overlay absolute inset-0 bg-black/40 flex items-center justify-center p-6">
+                        <button type="button" onclick="openQuickView('Executive Timepiece','Luxury Watches','₹74,900','One Size','Silver,Gold,Black','assets/product5.png','Swiss-movement dress watch with sapphire crystal glass and genuine leather strap.')" class="w-full bg-white text-primary py-3 font-bold text-sm hover:bg-accent hover:text-white transition-colors">QUICK VIEW</button>
+                    </div>
+                </div>
+                <div class="flex justify-between items-start px-2 pb-2">
+                    <div>
+                        <h3 class="font-semibold text-lg">Executive Timepiece</h3>
+                        <p class="text-gray-500 text-sm">Luxury Watches</p>
+                    </div>
+                    <span class="font-bold text-accent">₹74,900</span>
+                </div>
+            </div>
+
+            <!-- Product 6 -->
+            <div class="product-card group reveal bg-white p-2" style="transition-delay: 0.1s">
+                <div class="relative aspect-[3/4] bg-neutral overflow-hidden mb-4 rounded-sm">
+                    <img src="assets/product6.png" alt="Classic Leather Loafers" loading="lazy" class="w-full h-full object-cover">
+                    <div class="quick-view-overlay absolute inset-0 bg-black/40 flex items-center justify-center p-6">
+                        <button type="button" onclick="openQuickView('Classic Leather Loafers','Men\'s Footwear','₹29,100','7,8,9,10,11','Black,Brown,Tan','assets/product6.png','Hand-stitched full-grain leather loafers with leather sole and gold bit detail.')" class="w-full bg-white text-primary py-3 font-bold text-sm hover:bg-accent hover:text-white transition-colors">QUICK VIEW</button>
+                    </div>
+                </div>
+                <div class="flex justify-between items-start px-2 pb-2">
+                    <div>
+                        <h3 class="font-semibold text-lg">Classic Leather Loafers</h3>
+                        <p class="text-gray-500 text-sm">Men's Footwear</p>
+                    </div>
+                    <span class="font-bold text-accent">₹29,100</span>
+                </div>
+            </div>
+
+            <!-- Product 7 -->
+            <div class="product-card group reveal bg-white p-2" style="transition-delay: 0.2s">
+                <div class="relative aspect-[3/4] bg-neutral overflow-hidden mb-4 rounded-sm">
+                    <img src="assets/product7.png" alt="Tailored Column Dress" loading="lazy" class="w-full h-full object-cover">
+                    <div class="quick-view-overlay absolute inset-0 bg-black/40 flex items-center justify-center p-6">
+                        <button type="button" onclick="openQuickView('Tailored Column Dress','Women\'s Corporate','₹23,300','XS,S,M,L,XL','Black,Navy,Charcoal','assets/product7.png','Minimalist column dress in ponte fabric with a subtle stretch for all-day comfort.')" class="w-full bg-white text-primary py-3 font-bold text-sm hover:bg-accent hover:text-white transition-colors">QUICK VIEW</button>
+                    </div>
+                </div>
+                <div class="flex justify-between items-start px-2 pb-2">
+                    <div>
+                        <h3 class="font-semibold text-lg">Tailored Column Dress</h3>
+                        <p class="text-gray-500 text-sm">Women's Corporate</p>
+                    </div>
+                    <span class="font-bold text-accent">₹23,300</span>
+                </div>
+            </div>
+
+            <!-- Product 8 -->
+            <div class="product-card group reveal bg-white p-2" style="transition-delay: 0.3s">
+                <div class="relative aspect-[3/4] bg-neutral overflow-hidden mb-4 rounded-sm">
+                    <img src="assets/product8.png" alt="Silver Silk Tie" loading="lazy" class="w-full h-full object-cover">
+                    <div class="quick-view-overlay absolute inset-0 bg-black/40 flex items-center justify-center p-6">
+                        <button type="button" onclick="openQuickView('Silver Silk Tie','Accessories','₹7,400','One Size','Silver,Navy,Burgundy','assets/product8.png','Pure Italian silk tie with a subtle woven texture, finished with hand-rolled edges.')" class="w-full bg-white text-primary py-3 font-bold text-sm hover:bg-accent hover:text-white transition-colors">QUICK VIEW</button>
+                    </div>
+                </div>
+                <div class="flex justify-between items-start px-2 pb-2">
+                    <div>
+                        <h3 class="font-semibold text-lg">Silver Silk Tie</h3>
+                        <p class="text-gray-500 text-sm">Accessories</p>
+                    </div>
+                    <span class="font-bold text-accent">₹7,400</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Carousel -->
+    <section class="bg-primary text-white py-24 px-4 md:px-8">
+        <div class="max-w-4xl mx-auto text-center reveal">
+            <p class="text-xs font-bold tracking-[0.2em] text-accent mb-10 uppercase">What Our Clients Say</p>
+            <div id="testimonialCarousel" class="relative overflow-hidden min-h-[220px]">
+                <div class="testimonial-slide active-slide">
+                    <i class="fas fa-quote-left text-3xl text-accent mb-6"></i>
+                    <p class="text-xl md:text-2xl leading-relaxed italic mb-8">"PRO-WEAR has completely transformed my professional wardrobe. Their attention to detail and fabric quality is unmatched. I feel confident in every meeting."</p>
+                    <div class="flex items-center justify-center space-x-4">
+                        <img src="https://i.pravatar.cc/150?u=1" alt="Jonathan Sterling" class="w-12 h-12 rounded-full object-cover">
+                        <div class="text-left">
+                            <h4 class="font-bold">Jonathan Sterling</h4>
+                            <p class="text-sm text-gray-400">CEO, Sterling Financial</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-slide">
+                    <i class="fas fa-quote-left text-3xl text-accent mb-6"></i>
+                    <p class="text-xl md:text-2xl leading-relaxed italic mb-8">"The tailoring is impeccable — every piece fits as if made just for me. I get compliments in every boardroom. PRO-WEAR is my go-to for executive wear."</p>
+                    <div class="flex items-center justify-center space-x-4">
+                        <img src="https://i.pravatar.cc/150?u=2" alt="Priya Mehta" class="w-12 h-12 rounded-full object-cover">
+                        <div class="text-left">
+                            <h4 class="font-bold">Priya Mehta</h4>
+                            <p class="text-sm text-gray-400">Director, Mehta & Associates</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-slide">
+                    <i class="fas fa-quote-left text-3xl text-accent mb-6"></i>
+                    <p class="text-xl md:text-2xl leading-relaxed italic mb-8">"Outstanding quality and fast delivery. I ordered a full corporate wardrobe and the entire experience was seamless. Highly recommended for professionals."</p>
+                    <div class="flex items-center justify-center space-x-4">
+                        <img src="https://i.pravatar.cc/150?u=3" alt="Rahul Sharma" class="w-12 h-12 rounded-full object-cover">
+                        <div class="text-left">
+                            <h4 class="font-bold">Rahul Sharma</h4>
+                            <p class="text-sm text-gray-400">VP Operations, TechNova India</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Carousel Controls -->
+            <div class="flex items-center justify-center gap-6 mt-10">
+                <button onclick="prevTestimonial()" class="w-10 h-10 rounded-full border border-gray-600 hover:border-accent hover:text-accent transition-colors flex items-center justify-center">
+                    <i class="fas fa-chevron-left text-sm"></i>
+                </button>
+                <div id="testimonialDots" class="flex space-x-2">
+                    <button onclick="goToTestimonial(0)" class="dot w-3 h-3 rounded-full bg-accent transition-all"></button>
+                    <button onclick="goToTestimonial(1)" class="dot w-2 h-2 rounded-full bg-gray-600 transition-all"></button>
+                    <button onclick="goToTestimonial(2)" class="dot w-2 h-2 rounded-full bg-gray-600 transition-all"></button>
+                </div>
+                <button onclick="nextTestimonial()" class="w-10 h-10 rounded-full border border-gray-600 hover:border-accent hover:text-accent transition-colors flex items-center justify-center">
+                    <i class="fas fa-chevron-right text-sm"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Accordion Section -->
+    <section id="faq" class="py-24 px-4 md:px-8 bg-neutral">
+        <div class="max-w-3xl mx-auto reveal">
+            <h2 class="text-3xl font-bold mb-12 text-center">Frequently Asked Questions</h2>
+            
+            <div class="space-y-4">
+                <!-- Item 1 -->
+                <div class="accordion-item bg-white border border-gray-200">
+                    <button type="button" class="w-full flex justify-between items-center p-6 text-left font-bold">
+                        <span>What is your typical shipping time?</span>
+                        <i class="fas fa-plus text-xs transition-transform"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="p-6 pt-0 text-gray-600">
+                            We offer standard worldwide shipping within 5-7 business days. Express shipping options (2-3 days) are available at checkout.
+                        </div>
+                    </div>
+                </div>
+                <!-- Item 2 -->
+                <div class="accordion-item bg-white border border-gray-200">
+                    <button type="button" class="w-full flex justify-between items-center p-6 text-left font-bold">
+                        <span>Do you offer custom tailoring?</span>
+                        <i class="fas fa-plus text-xs transition-transform"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="p-6 pt-0 text-gray-600">
+                            Currently, we provide a wide range of standard sizes with detailed measurement guides. Custom tailoring services are planned for late 2026.
+                        </div>
+                    </div>
+                </div>
+                <!-- Item 3 -->
+                <div class="accordion-item bg-white border border-gray-200">
+                    <button type="button" class="w-full flex justify-between items-center p-6 text-left font-bold">
+                        <span>What is your return policy for business clients?</span>
+                        <i class="fas fa-plus text-xs transition-transform"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="p-6 pt-0 text-gray-600">
+                            We offer a 30-day hassle-free return policy for all items that are unworn and in their original packaging.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-white border-t border-gray-100 pt-24 pb-12 px-4 md:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+                <!-- Newsletter -->
+                <div class="lg:col-span-2">
+                    <h3 class="text-2xl font-bold mb-6">Stay Ahead of the Curve</h3>
+                    <p class="text-gray-500 mb-8 max-w-md">Join our newsletter to receive style guides, exclusive offers, and business insights from industry leaders.</p>
+                    <form id="newsletterForm" onsubmit="submitNewsletter(event)" class="flex max-w-md">
+                        <input type="email" placeholder="Your work email" required class="flex-1 bg-neutral px-4 border-none focus:ring-1 focus:ring-accent outline-none">
+                        <button type="submit" id="newsletterBtn" class="bg-primary text-white px-8 py-3 font-bold hover:bg-accent transition-all">SIGN UP</button>
+                    </form>
+                </div>
+                <!-- Links -->
+                <div>
+                    <h4 class="font-bold mb-6">Explore</h4>
+                    <ul class="space-y-4 text-sm text-gray-500">
+                        <li><a href="#" class="hover:text-accent">New Arrivals</a></li>
+                        <li><a href="#" class="hover:text-accent">Corporate Gifts</a></li>
+                        <li><a href="#" class="hover:text-accent">Brand Story</a></li>
+                        <li><a href="#" class="hover:text-accent">Sustainable Practices</a></li>
+                    </ul>
+                </div>
+                <!-- Contact Info -->
+                <div>
+                    <h4 class="font-bold mb-6">Connect</h4>
+                    <ul class="space-y-4 text-sm text-gray-500">
+                        <li class="flex items-center"><i class="fas fa-envelope mr-3 text-accent"></i> contact@prowear.in</li>
+                        <li class="flex items-center"><i class="fas fa-phone mr-3 text-accent"></i> +91 98765 43210</li>
+                        <li class="flex items-center"><i class="fab fa-whatsapp mr-3 text-accent text-base"></i> <a href="https://wa.me/919876543210" target="_blank" class="hover:text-accent">Chat on WhatsApp</a></li>
+                        <li class="flex items-start"><i class="fas fa-map-marker-alt mr-3 text-accent mt-0.5"></i> 452 Business Plaza,<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Nagaon, Assam</li>
+                    </ul>
+                    <div class="flex space-x-4 mt-6">
+                        <a href="#" class="text-primary hover:text-accent"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="text-primary hover:text-accent"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-primary hover:text-accent"><i class="fab fa-twitter"></i></a>
+                    </div>
+                    <!-- Google Maps Embed -->
+                    <div class="mt-6 rounded overflow-hidden">
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d57384.89!2d92.68!3d26.35!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x375c2ebe4aa27a15%3A0x4a7a4d68765fa10a!2sNagaon%2C%20Assam!5e0!3m2!1sen!2sin!4v1"
+                            width="100%" height="140" style="border:0;" allowfullscreen="" loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade" title="Store Location"></iframe>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-100 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-400 text-xs">© 2026 PRO-WEAR. All rights reserved.</p>
+                <div class="flex space-x-6 mt-4 md:mt-0 text-xs text-gray-400 font-medium">
+                    <a href="#" class="hover:text-primary transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-primary transition-colors">Terms of Service</a>
+                    <a href="#" class="hover:text-primary transition-colors">Accessibility</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/919876543210" target="_blank" id="waBtn"
+        style="position:fixed;bottom:28px;right:28px;z-index:999;background:#25D366;color:#fff;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(37,211,102,0.5);font-size:26px;text-decoration:none;transition:transform 0.2s;"
+        onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'"
+        title="Chat on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Toast -->
+    <div id="toast" style="position:fixed;bottom:100px;right:28px;z-index:9999;background:#0F172A;color:#fff;padding:14px 22px;border-radius:4px;font-size:14px;opacity:0;transform:translateY(16px);transition:all 0.3s;pointer-events:none;max-width:300px;"></div>
+
+    <!-- External Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>
